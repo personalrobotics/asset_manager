@@ -23,7 +23,9 @@ dependencies = [
 dev = [
     "ruff>=0.4",
     "pytest>=7.0",
-    "mujoco>=3.0",
+    # Tests only. MuJoCo 4 needs Python 3.11, so Python 3.10 tests on MuJoCo 3.
+    "mujoco>=4.0.1; python_version >= '3.11'",
+    "mujoco>=3.0,<4; python_version < '3.11'",
 ]
 
 [project.urls]
